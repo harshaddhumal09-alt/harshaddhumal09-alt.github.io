@@ -13,7 +13,15 @@
     }
     .hero {
       text-align: center;
-      padding: 100px 20px;
+      padding: 80px 20px 100px;
+    }
+    .hero img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #38bdf8;
+      margin-bottom: 20px;
     }
     .hero h1 {
       font-size: 3rem;
@@ -34,7 +42,7 @@
       margin: 0 auto;
       padding: 40px 20px 80px;
     }
-    .projects h3 {
+    .projects h3, .skills h3 {
       text-align: center;
       font-size: 2rem;
       margin-bottom: 30px;
@@ -64,11 +72,30 @@
     .card a {
       color: #38bdf8;
     }
+    .skills {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .skill-list span {
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+    }
   </style>
 </head>
 <body>
 
   <section class="hero">
+    <img src="photo.jpg" alt="Harshad Dhumal">
     <h1>Harshad Dhumal</h1>
     <h2>Data Analyst | Data Scientist | ML Engineer</h2>
     <p>
@@ -99,9 +126,25 @@
         <h4>Retail Sales & Profitability Analysis</h4>
         <p>SQL and Power BI analysis of retail orders data from 2015 to 2018.</p>
         <p class="tools">MySQL, Power BI</p>
-        <a href="#">GitHub link</a>
+        <a href="https://github.com/harshaddhumal09-alt/Retail-Sales-Analysis-SQL-PowerBI">GitHub link</a>
       </div>
 
+    </div>
+  </section>
+
+  <section class="skills">
+    <h3>Skills</h3>
+    <div class="skill-list">
+      <span>Python</span>
+      <span>SQL</span>
+      <span>MySQL</span>
+      <span>Power BI</span>
+      <span>Pandas</span>
+      <span>NumPy</span>
+      <span>Scikit-learn</span>
+      <span>XGBoost</span>
+      <span>NLP</span>
+      <span>Streamlit</span>
     </div>
   </section>
 
