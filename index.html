@@ -5,135 +5,241 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Harshad Dhumal | Data Analyst & ML Engineer</title>
   <style>
+    :root {
+      --bg: #070b1a;
+      --card: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.10);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --a1: #38bdf8;
+      --a2: #a78bfa;
+      --a3: #f472b6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      background: #0f172a;
-      color: #e2e8f0;
-    }
-    .hero {
-      text-align: center;
-      padding: 80px 20px 100px;
-    }
-    .hero img {
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #38bdf8;
-      margin-bottom: 20px;
-    }
-    .hero h1 {
-      font-size: 3rem;
-      margin: 0;
-    }
-    .hero h2 {
-      color: #38bdf8;
-      font-weight: normal;
-      margin: 10px 0 20px;
-    }
-    .hero p {
-      max-width: 600px;
-      margin: 0 auto;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
-    .projects {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 40px 20px 80px;
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.25;
+      z-index: -1;
     }
-    .projects h3, .skills h3 {
-      text-align: center;
-      font-size: 2rem;
-      margin-bottom: 30px;
+    body::before { background: var(--a2); top: -150px; left: -150px; }
+    body::after { background: var(--a1); bottom: -150px; right: -150px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 26px;
+      padding: 14px 20px;
+      background: rgba(7,11,26,0.75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: 0.95rem;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--a1); }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero { text-align: center; padding: 90px 20px 60px; }
+    .photo-ring {
+      width: 176px; height: 176px; margin: 0 auto 24px;
+      border-radius: 50%; padding: 4px;
+      background: conic-gradient(var(--a1), var(--a2), var(--a3), var(--a1));
+      animation: spin 6s linear infinite;
+    }
+    .photo-ring img {
+      width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; display: block;
+      border: 4px solid var(--bg);
+      animation: spin-back 6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin-back { to { transform: rotate(-360deg); } }
+    .hero h1 { font-size: clamp(2.4rem, 7vw, 4rem); margin: 0; }
+    .hero h2 {
+      font-weight: 400; color: var(--a1);
+      font-size: clamp(1rem, 3vw, 1.4rem); margin: 10px 0 18px;
+    }
+    .hero p { max-width: 620px; margin: 0 auto 28px; color: var(--muted); }
+    .btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 26px; border-radius: 30px; text-decoration: none;
+      font-weight: 600; transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn.primary {
+      background: linear-gradient(90deg, var(--a1), var(--a2));
+      color: #07111f; box-shadow: 0 8px 24px rgba(56,189,248,0.3);
+    }
+    .btn.ghost { border: 1px solid var(--a1); color: var(--a1); }
+    .btn.ghost:hover { background: rgba(56,189,248,0.1); }
+
+    section { max-width: 1050px; margin: 0 auto; padding: 60px 20px; }
+    section h3 { text-align: center; font-size: 2rem; margin: 0 0 8px; }
+    .sub { text-align: center; color: var(--muted); margin: 0 0 36px; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px; padding-top: 10px;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; text-align: center;
+    }
+    .stat b { display: block; font-size: 2rem; }
+    .stat span { color: var(--muted); font-size: 0.9rem; }
+
+    .about p { max-width: 760px; margin: 0 auto; text-align: center; color: var(--muted); }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
     }
     .card {
-      background: #1e293b;
-      padding: 20px;
-      border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 26px;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
     }
-    .card h4 {
-      color: #38bdf8;
-      margin: 0 0 10px;
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--a1);
+      box-shadow: 0 16px 40px rgba(56,189,248,0.18);
     }
-    .card p {
-      line-height: 1.5;
-      margin: 0 0 10px;
+    .card h4 { margin: 0 0 10px; font-size: 1.2rem; color: var(--a1); }
+    .card p { margin: 0 0 14px; color: var(--text); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tags span {
+      font-size: 0.78rem; padding: 4px 12px; border-radius: 20px;
+      background: rgba(167,139,250,0.15); color: var(--a2);
     }
-    .card .tools {
-      font-size: 0.85rem;
-      color: #94a3b8;
-    }
-    .card a {
-      color: #38bdf8;
-    }
-    .skills {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 20px 80px;
-    }
-    .skill-list {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
+    .card a { color: var(--a1); text-decoration: none; font-weight: 600; }
+    .card a:hover { text-decoration: underline; }
+
+    .skill-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .skill-list span {
-      background: #1e293b;
-      color: #38bdf8;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 0.95rem;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 10px 20px; border-radius: 30px; font-size: 0.95rem;
+      transition: transform .2s, border-color .2s, color .2s;
     }
+    .skill-list span:hover { transform: translateY(-4px); border-color: var(--a2); color: var(--a2); }
+
+    .timeline { max-width: 760px; margin: 0 auto; border-left: 2px solid var(--border); padding-left: 26px; }
+    .item { position: relative; margin-bottom: 28px; }
+    .item::before {
+      content: ""; position: absolute; left: -34px; top: 6px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: linear-gradient(var(--a1), var(--a2));
+    }
+    .item h4 { margin: 0; font-size: 1.1rem; }
+    .item small { color: var(--a1); }
+    .item p { margin: 4px 0 0; color: var(--muted); }
+
+    .contact { text-align: center; }
+    .contact .btns { margin-top: 10px; }
+    footer { text-align: center; color: var(--muted); padding: 30px 20px 40px; font-size: 0.9rem; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s, transform .8s; }
+    .reveal.show { opacity: 1; transform: none; }
   </style>
 </head>
 <body>
 
-  <section class="hero">
-    <img src="photo.jpg.PNG" alt="Harshad Dhumal">
-    <h1>Harshad Dhumal</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero">
+    <div class="photo-ring">
+      <img src="photo.jpg.PNG" alt="Harshad Dhumal">
+    </div>
+    <h1 class="gradient-text">Harshad Dhumal</h1>
     <h2>Data Analyst | Data Scientist | ML Engineer</h2>
     <p>
       AI & Data Science engineering graduate from Pune. I build ML models,
       NLP projects and Power BI dashboards that turn data into useful insights.
     </p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn ghost" href="#contact">Contact Me</a>
+    </div>
+  </header>
+
+  <section class="reveal">
+    <div class="stats">
+      <div class="stat"><b class="gradient-text">3</b><span>Featured Projects</span></div>
+      <div class="stat"><b class="gradient-text">2</b><span>Internships</span></div>
+      <div class="stat"><b class="gradient-text">3</b><span>Certifications</span></div>
+      <div class="stat"><b class="gradient-text">7.75</b><span>CGPA (Distinction)</span></div>
+    </div>
   </section>
 
-  <section class="projects">
-    <h3>Projects</h3>
+  <section id="about" class="about reveal">
+    <h3 class="gradient-text">About Me</h3>
+    <p class="sub">Pune, Maharashtra</p>
+    <p>
+      I completed my Bachelor of Engineering in Artificial Intelligence & Data Science
+      from Savitribai Phule Pune University. I enjoy working with data end to end:
+      cleaning it, analysing it with SQL, building ML models and presenting the story
+      in Power BI. I am looking for entry-level roles as Data Analyst, Data Scientist,
+      ML Engineer or AI Engineer in Pune, Pimpri-Chinchwad, Kharadi or remote.
+    </p>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h3 class="gradient-text">Projects</h3>
+    <p class="sub">Some of the things I have built</p>
     <div class="grid">
 
       <div class="card">
         <h4>Ames House Price Prediction</h4>
         <p>Regression model that predicts house prices from property features.</p>
-        <p class="tools">Python, XGBoost, LightGBM</p>
-        <a href="#">GitHub link</a>
+        <div class="tags"><span>Python</span><span>XGBoost</span><span>LightGBM</span></div>
+        <a href="#">View on GitHub →</a>
       </div>
 
       <div class="card">
-        <h4>Maharashtra Yojana Mitra</h4>
-        <p>Marathi RAG chatbot that answers questions about government schemes.</p>
-        <p class="tools">Python, ChromaDB, Groq, Streamlit</p>
-        <a href="#">GitHub link</a>
+        <h4>VEENA: AI Powered Virtual Mouse</h4>
+        <p>Final year project that controls the computer using hand gestures, eye tracking and voice commands.</p>
+        <div class="tags"><span>Python</span><span>Computer Vision</span><span>Voice Recognition</span></div>
+        <a href="https://github.com/harshaddhumal09-alt/veena-ai-virtual-mouse">View on GitHub →</a>
       </div>
 
       <div class="card">
         <h4>Retail Sales & Profitability Analysis</h4>
         <p>SQL and Power BI analysis of retail orders data from 2015 to 2018.</p>
-        <p class="tools">MySQL, Power BI</p>
-        <a href="https://github.com/harshaddhumal09-alt/Retail-Sales-Analysis-SQL-PowerBI">GitHub link</a>
+        <div class="tags"><span>MySQL</span><span>Power BI</span></div>
+        <a href="https://github.com/harshaddhumal09-alt/Retail-Sales-Analysis-SQL-PowerBI">View on GitHub →</a>
       </div>
 
     </div>
   </section>
 
-  <section class="skills">
-    <h3>Skills</h3>
+  <section id="skills" class="reveal">
+    <h3 class="gradient-text">Skills</h3>
+    <p class="sub">Tools I work with</p>
     <div class="skill-list">
       <span>Python</span>
       <span>SQL</span>
@@ -147,6 +253,62 @@
       <span>Streamlit</span>
     </div>
   </section>
+
+  <section id="experience" class="reveal">
+    <h3 class="gradient-text">Experience & Certifications</h3>
+    <p class="sub">Internships and learning</p>
+    <div class="timeline">
+      <div class="item">
+        <h4>Certified Data Scientist Internship, Rubixe</h4>
+        <small>May 2026 – Sep 2026</small>
+        <p>Internship with a focus on the Certified Data Scientist (CDS) program.</p>
+      </div>
+      <div class="item">
+        <h4>Data Science & Analytics Intern, Rajavi Technologies</h4>
+        <small>Dec 2024 – Jan 2025 · Kharadi, Pune</small>
+        <p>One month internship in data science and analytics.</p>
+      </div>
+      <div class="item">
+        <h4>Certified Data Scientist (CDS), DataMites</h4>
+        <p>Professional certification in data science.</p>
+      </div>
+      <div class="item">
+        <h4>Data Science Foundation, IABAC</h4>
+        <p>Foundation level certification in data science.</p>
+      </div>
+      <div class="item">
+        <h4>FutureSkills Prime, Data Science / AI</h4>
+        <p>Completed the learning program.</p>
+      </div>
+      <div class="item">
+        <h4>B.E. in AI & Data Science, SPPU</h4>
+        <small>Shree Ramchandra College of Engineering · 2026</small>
+        <p>First Class with Distinction, CGPA 7.75.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact reveal">
+    <h3 class="gradient-text">Let's Connect</h3>
+    <p class="sub">Open to entry-level data and AI roles</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:harshaddhumal2804@gmail.com">Email Me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/harshad-dhumal-aa0a70258">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/harshaddhumal09-alt">GitHub</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Harshad Dhumal · Pune, India</footer>
+
+  <script>
+    const items = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('show'); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  </script>
 
 </body>
 </html>
